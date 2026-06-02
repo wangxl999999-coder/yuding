@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <image class="search-icon" src="/images/search.png" mode="aspectFit" />
+      <input class="search-input" placeholder="搜索场馆" placeholder-class="search-placeholder"
+        value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" />
+    </view>
+  </view>
+
+  <scroll-view class="type-scroll" scroll-x enable-flex>
+    <view class="type-item {{currentType === item.key ? 'type-active' : ''}}"
+      wx:for="{{types}}" wx:key="key" data-type="{{item.key}}" bindtap="onTypeTap">
+      {{item.name}}
+    </view>
+  </scroll-view>
+
+  <view class="store-list">
+    <view class="store-card card" wx:for="{{stores}}" wx:key="id"
+      data-id="{{item.id}}" bindtap="onStoreTap">
+      <view class="store-header">
+        <image class="store-logo" src="{{item.logo || '/images/default-store.png'}}" mode="aspectFill" />
+        <view class="store-info flex-1">
+          <view class="store-name ellipsis">{{item.name}}</view>
+          <view class="store-types">
+            <text class="type-tag" wx:for="{{item.court_types}}" wx:for-item="ct" wx:key="*this">
+              {{ct == 'basketball' ? '篮球' : ct == 'football' ? '足球' : ct == 'volleyball' ? '排球' : ct == 'tennis' ? '网球' : ct == 'tabletennis' ? '乒乓球' : ct == 'badminton' ? '羽毛球' : ct}}
+            </text>
+          </view>
+          <view class="store-address ellipsis">
+            <text class="address-icon">📍</text> {{item.address}}
+          </view>
+        </view>
+      </view>
+      <view class="store-footer">
+        <view class="store-time">
+          <text class="time-icon">🕐</text> {{item.business_hours_start}} - {{item.business_hours_end}}
+        </view>
+        <view class="store-nav" catchtap="onNavigateTap" data-store="{{item}}">
+          <text class="nav-icon">📍</text> 导航
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-tip" wx:if="{{stores.length === 0 && !loading}}">
+      <text>暂无场馆信息</text>
+    </view>
+
+    <view class="loading-tip" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more-tip" wx:if="{{!hasMore && stores.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+</view>

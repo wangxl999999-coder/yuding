@@ -1,0 +1,68 @@
+<view class="page">
+  <view class="order-header card">
+    <view class="order-status" wx:if="{{orderDetail}}">
+      <text class="status-text" style="color: {{orderDetail.status === 0 ? '#ff9800' : orderDetail.status === 1 ? '#4A90D9' : orderDetail.status === 2 ? '#4caf50' : orderDetail.status === 3 ? '#999' : '#e64340'}}">
+        {{orderDetail.status === 0 ? '待支付' : orderDetail.status === 1 ? '已支付' : orderDetail.status === 2 ? '已完成' : orderDetail.status === 3 ? '已取消' : '已退款'}}
+      </text>
+    </view>
+    <view class="order-no" wx:if="{{orderNo}}">
+      订单编号: {{orderNo}}
+    </view>
+  </view>
+
+  <view class="store-info card">
+    <view class="store-name-row">
+      <text class="store-icon">🏟️</text>
+      <text class="store-name">{{storeName}}</text>
+    </view>
+  </view>
+
+  <view class="booking-list card">
+    <view class="section-title">预定明细</view>
+    <view class="booking-item" wx:for="{{items}}" wx:key="index">
+      <view class="booking-left">
+        <view class="booking-court">{{item.court_name || '场地'}}</view>
+        <view class="booking-time">{{item.date}} {{item.start_time}}-{{item.end_time}}</view>
+      </view>
+      <view class="booking-right">
+        <text class="booking-price">¥{{item.price}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="remark-section card" wx:if="{{!fromOrderDetail || (orderDetail && orderDetail.status === 0)}}">
+    <view class="section-title">备注</view>
+    <textarea class="remark-input" placeholder="请输入备注信息（选填）" value="{{remark}}"
+      bindinput="onRemarkInput" maxlength="200" auto-height />
+  </view>
+
+  <view class="price-section card">
+    <view class="price-row">
+      <text>订单金额</text>
+      <text class="price-color">¥{{totalPrice}}</text>
+    </view>
+    <view class="price-row total-row">
+      <text>实付金额</text>
+      <text class="total-price">¥{{totalPrice}}</text>
+    </view>
+  </view>
+
+  <view class="bottom-actions">
+    <block wx:if="{{!fromOrderDetail}}">
+      <view class="btn-primary btn-submit" bindtap="onSubmitOrder">
+        {{paying ? '提交中...' : '提交订单'}}
+      </view>
+    </block>
+    <block wx:elif="{{orderDetail}}">
+      <view wx:if="{{orderDetail.status === 0}}" class="btn-primary btn-submit" bindtap="onPayAgain">
+        立即支付
+      </view>
+      <view wx:if="{{orderDetail.status === 0}}" class="btn-cancel" bindtap="onCancelOrder">
+        取消订单
+      </view>
+      <view wx:if="{{orderDetail.status === 1 || orderDetail.status === 2}}" class="btn-primary btn-submit" bindtap="onBackHome">
+        返回首页
+      </view>
+    </block>
+  </view>
+</view>

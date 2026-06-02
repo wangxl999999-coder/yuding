@@ -1,0 +1,119 @@
+<view class="page">
+  <view class="admin-tabs">
+    <view class="admin-tab {{currentTab === item.key ? 'admin-tab-active' : ''}}"
+      wx:for="{{tabs}}" wx:key="key" data-tab="{{item.key}}" bindtap="onTabTap">
+      {{item.name}}
+    </view>
+  </view>
+
+  <view class="orders-section" wx:if="{{currentTab === 'orders'}}">
+    <scroll-view class="status-tabs" scroll-x enable-flex>
+      <view class="status-tab {{orderStatus === item.key ? 'status-active' : ''}}"
+        wx:for="{{statusTabs}}" wx:key="key" data-status="{{item.key}}" bindtap="onStatusTabTap">
+        {{item.name}}
+      </view>
+    </scroll-view>
+
+    <view class="order-list">
+      <view class="order-card card" wx:for="{{orders}}" wx:key="id">
+        <view class="order-header">
+          <text class="order-no-text">单号: {{item.order_no}}</text>
+          <text class="order-status" style="color: {{item.status === 0 ? '#ff9800' : item.status === 1 ? '#4A90D9' : item.status === 2 ? '#4caf50' : item.status === 3 ? '#999' : '#e64340'}}">
+            {{item.status === 0 ? '待支付' : item.status === 1 ? '已支付' : item.status === 2 ? '已完成' : item.status === 3 ? '已取消' : '已退款'}}
+          </text>
+        </view>
+        <view class="order-store-name">{{item.store_name}}</view>
+        <view class="order-user">用户: {{item.user_nickname}} {{item.user_phone}}</view>
+        <view class="order-items">
+          <view class="order-item-row" wx:for="{{item.booking_items}}" wx:for-item="bi" wx:key="index">
+            <text>{{bi.court_name}} {{bi.date}} {{bi.start_time}}-{{bi.end_time}}</text>
+            <text class="item-price">¥{{bi.price}}</text>
+          </view>
+        </view>
+        <view class="order-footer-row">
+          <text class="order-total">合计: ¥{{item.pay_price}}</text>
+          <view class="order-actions">
+            <view class="action-btn-complete" wx:if="{{item.status === 1}}" data-id="{{item.id}}" bindtap="onCompleteOrder">
+              完成订单
+            </view>
+            <view class="action-btn-refund" wx:if="{{item.status === 1}}" data-id="{{item.id}}" bindtap="onRefundOrder">
+              退款
+            </view>
+          </view>
+        </view>
+        <view class="order-remark" wx:if="{{item.remark}}">
+          备注: {{item.remark}}
+        </view>
+        <view class="order-time">{{item.created_at}}</view>
+      </view>
+    </view>
+
+    <view class="empty-tip" wx:if="{{orders.length === 0 && !loading}}">
+      <text>暂无订单</text>
+    </view>
+    <view class="loading-tip" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <view class="report-section" wx:if="{{currentTab === 'report'}}">
+    <view class="date-filter card">
+      <view class="filter-row">
+        <text class="filter-label">开始日期</text>
+        <picker mode="date" value="{{startDate}}" bindchange="onStartDateChange">
+          <view class="filter-value">{{startDate}} ▼</view>
+        </picker>
+      </view>
+      <view class="filter-row">
+        <text class="filter-label">结束日期</text>
+        <picker mode="date" value="{{endDate}}" bindchange="onEndDateChange">
+          <view class="filter-value">{{endDate}} ▼</view>
+        </picker>
+      </view>
+      <view class="btn-primary filter-btn" bindtap="onSearchReport">查询</view>
+    </view>
+
+    <view class="report-summary card" wx:if="{{report}}">
+      <view class="summary-title">经营概况</view>
+      <view class="summary-grid">
+        <view class="summary-item">
+          <view class="summary-value">¥{{report.total_revenue}}</view>
+          <view class="summary-label">总收入</view>
+        </view>
+        <view class="summary-item">
+          <view class="summary-value">{{report.order_count}}</view>
+          <view class="summary-label">订单数</view>
+        </view>
+        <view class="summary-item">
+          <view class="summary-value">{{report.pending_count}}</view>
+          <view class="summary-label">待处理</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="report-daily card" wx:if="{{report && report.daily_stats.length > 0}}">
+      <view class="section-title">每日统计</view>
+      <view class="daily-header">
+        <text class="daily-col">日期</text>
+        <text class="daily-col">订单数</text>
+        <text class="daily-col">收入</text>
+      </view>
+      <view class="daily-row" wx:for="{{report.daily_stats}}" wx:key="date">
+        <text class="daily-col">{{item.date}}</text>
+        <text class="daily-col">{{item.order_count}}</text>
+        <text class="daily-col price-color">¥{{item.revenue}}</text>
+      </view>
+    </view>
+
+    <view class="report-court card" wx:if="{{report && report.court_stats.length > 0}}">
+      <view class="section-title">场地热度</view>
+      <view class="court-stat-row" wx:for="{{report.court_stats}}" wx:key="court_name">
+        <view class="court-stat-name">{{item.court_name}}</view>
+        <view class="court-stat-bar-wrap">
+          <view class="court-stat-bar" style="width: {{item.booking_count / report.court_stats[0].booking_count * 100}}%"></view>
+        </view>
+        <view class="court-stat-count">{{item.booking_count}}次</view>
+      </view>
+    </view>
+  </view>
+</view>

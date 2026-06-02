@@ -1,0 +1,271 @@
+.page {
+  background: #f5f5f5;
+  padding-bottom: 140rpx;
+  min-height: 100vh;
+}
+
+.store-banner {
+  background: linear-gradient(135deg, #4A90D9, #357ABD);
+  color: #fff;
+}
+
+.store-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.store-desc {
+  font-size: 24rpx;
+  opacity: 0.9;
+  margin-bottom: 12rpx;
+}
+
+.store-meta {
+  font-size: 24rpx;
+  opacity: 0.85;
+  margin-bottom: 6rpx;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  margin-right: 20rpx;
+}
+
+.store-actions {
+  display: flex;
+  margin-top: 16rpx;
+}
+
+.action-btn {
+  padding: 8rpx 24rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  margin-right: 16rpx;
+}
+
+.date-section, .type-section {
+  margin-bottom: 16rpx;
+}
+
+.date-scroll {
+  white-space: nowrap;
+}
+
+.date-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 24rpx;
+  margin-right: 12rpx;
+  border-radius: 12rpx;
+  background: #f5f5f5;
+  min-width: 100rpx;
+}
+
+.date-active {
+  background: #4A90D9;
+  color: #fff;
+}
+
+.date-label {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.date-week {
+  font-size: 22rpx;
+  margin-top: 4rpx;
+}
+
+.type-scroll {
+  white-space: nowrap;
+}
+
+.court-type-item {
+  display: inline-block;
+  padding: 8rpx 24rpx;
+  margin-right: 12rpx;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+  background: #f5f5f5;
+  color: #666;
+}
+
+.court-type-active {
+  background: #4A90D9;
+  color: #fff;
+}
+
+.slots-section {
+  padding: 0 24rpx;
+}
+
+.slot-legend {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16rpx;
+  padding: 0 8rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 22rpx;
+  color: #999;
+  margin-left: 24rpx;
+}
+
+.legend-box {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 4rpx;
+  margin-right: 6rpx;
+}
+
+.legend-available {
+  background: #e8f5e9;
+  border: 1rpx solid #4caf50;
+}
+
+.legend-booked {
+  background: #f5f5f5;
+  border: 1rpx solid #ddd;
+}
+
+.legend-selected {
+  background: #4A90D9;
+  border: 1rpx solid #357ABD;
+}
+
+.court-group {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.court-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 16rpx;
+  padding-left: 8rpx;
+  border-left: 6rpx solid #4A90D9;
+}
+
+.slots-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.slot-card {
+  width: calc(50% - 12rpx);
+  margin: 6rpx;
+  padding: 16rpx 12rpx;
+  border-radius: 12rpx;
+  text-align: center;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.slot-available {
+  background: #e8f5e9;
+  border: 2rpx solid #4caf50;
+}
+
+.slot-booked {
+  background: #f5f5f5;
+  border: 2rpx solid #ddd;
+  opacity: 0.6;
+}
+
+.slot-disabled {
+  background: #f5f5f5;
+  border: 2rpx solid #eee;
+  opacity: 0.4;
+}
+
+.slot-selected {
+  background: #4A90D9 !important;
+  border-color: #357ABD !important;
+  opacity: 1 !important;
+}
+
+.slot-selected .slot-time,
+.slot-selected .slot-price {
+  color: #fff !important;
+}
+
+.slot-time {
+  font-size: 24rpx;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.slot-price {
+  font-size: 26rpx;
+  color: #e64340;
+  font-weight: bold;
+}
+
+.slot-status-text {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.loading-mask {
+  text-align: center;
+  padding: 40rpx;
+  color: #999;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30rpx;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.08);
+  z-index: 100;
+}
+
+.selected-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.selected-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.total-price {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.price-amount {
+  color: #e64340;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.book-btn {
+  background: #4A90D9;
+  color: #fff;
+  padding: 16rpx 48rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.btn-disabled {
+  background: #ccc;
+}

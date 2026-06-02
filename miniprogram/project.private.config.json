@@ -1,0 +1,7 @@
+{
+  "description": "此文件包含项目私有配置，不要提交到版本控制",
+  "projectname": "court-booking",
+  "setting": {
+    "compileHotReLoad": true
+  }
+}

@@ -1,0 +1,154 @@
+.page {
+  background: #f5f5f5;
+  padding: 20rpx;
+  padding-bottom: 160rpx;
+  min-height: 100vh;
+}
+
+.order-header {
+  text-align: center;
+  padding: 30rpx;
+}
+
+.status-text {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.order-no {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+.store-info {
+  margin-bottom: 16rpx;
+}
+
+.store-name-row {
+  display: flex;
+  align-items: center;
+}
+
+.store-icon {
+  font-size: 36rpx;
+  margin-right: 10rpx;
+}
+
+.store-name {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.booking-list {
+  margin-bottom: 16rpx;
+}
+
+.booking-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.booking-item:last-child {
+  border-bottom: none;
+}
+
+.booking-left {
+  flex: 1;
+}
+
+.booking-court {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.booking-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.booking-right {
+  margin-left: 20rpx;
+}
+
+.booking-price {
+  font-size: 30rpx;
+  color: #e64340;
+  font-weight: bold;
+}
+
+.remark-section {
+  margin-bottom: 16rpx;
+}
+
+.remark-input {
+  width: 100%;
+  min-height: 80rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.price-section {
+  margin-bottom: 16rpx;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10rpx 0;
+  font-size: 28rpx;
+}
+
+.total-row {
+  border-top: 1rpx solid #f0f0f0;
+  padding-top: 16rpx;
+  margin-top: 8rpx;
+}
+
+.total-price {
+  font-size: 36rpx;
+  color: #e64340;
+  font-weight: bold;
+}
+
+.bottom-actions {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.08);
+  gap: 20rpx;
+}
+
+.btn-submit {
+  flex: 1;
+  text-align: center;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+}
+
+.btn-cancel {
+  flex: 1;
+  text-align: center;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  color: #999;
+  border: 1rpx solid #ddd;
+  background: #fff;
+}

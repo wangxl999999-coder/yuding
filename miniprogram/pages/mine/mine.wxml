@@ -1,0 +1,82 @@
+<view class="page">
+  <view class="profile-header" wx:if="{{!isLogin}}">
+    <view class="avatar-wrap" bindtap="onLoginTap">
+      <image class="avatar" src="/images/default-avatar.png" mode="aspectFill" />
+    </view>
+    <view class="login-tip">点击登录</view>
+  </view>
+
+  <view class="profile-header logged-in" wx:if="{{isLogin}}">
+    <image class="avatar" src="{{userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill" />
+    <view class="user-info">
+      <view class="nickname">{{userInfo.nickname}}</view>
+      <view class="user-phone" wx:if="{{userInfo.phone}}">{{userInfo.phone}}</view>
+    </view>
+    <view class="admin-entry" wx:if="{{isAdmin}}" bindtap="onAdminTap">
+      商家管理 →
+    </view>
+  </view>
+
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === item.key ? 'tab-active' : ''}}"
+      wx:for="{{tabs}}" wx:key="key" data-tab="{{item.key}}" bindtap="onTabTap">
+      {{item.name}}
+    </view>
+  </view>
+
+  <view class="profile-content" wx:if="{{currentTab === 'profile' && isLogin}}">
+    <view class="form-group card">
+      <view class="form-item">
+        <text class="form-label">昵称</text>
+        <text class="form-value">{{userInfo.nickname}}</text>
+      </view>
+      <view class="form-item">
+        <text class="form-label">手机号</text>
+        <input class="form-input" placeholder="请输入手机号" value="{{userInfo.phone}}" bindinput="onPhoneInput" type="number" maxlength="11" />
+      </view>
+    </view>
+    <view class="btn-primary save-btn" bindtap="onSaveProfile">保存信息</view>
+    <view class="btn-logout" bindtap="onLogoutTap">退出登录</view>
+  </view>
+
+  <view class="order-content" wx:if="{{currentTab === 'order' && isLogin}}">
+    <scroll-view class="status-tabs" scroll-x enable-flex>
+      <view class="status-tab {{orderStatus === item.key ? 'status-active' : ''}}"
+        wx:for="{{statusTabs}}" wx:key="key" data-status="{{item.key}}" bindtap="onStatusTabTap">
+        {{item.name}}
+      </view>
+    </scroll-view>
+
+    <view class="order-list">
+      <view class="order-card card" wx:for="{{orders}}" wx:key="id" data-id="{{item.id}}" bindtap="onOrderTap">
+        <view class="order-card-header">
+          <text class="order-store">{{item.store_name}}</text>
+          <text class="order-status" style="color: {{item.status === 0 ? '#ff9800' : item.status === 1 ? '#4A90D9' : item.status === 2 ? '#4caf50' : item.status === 3 ? '#999' : '#e64340'}}">
+            {{item.status === 0 ? '待支付' : item.status === 1 ? '已支付' : item.status === 2 ? '已完成' : item.status === 3 ? '已取消' : '已退款'}}
+          </text>
+        </view>
+        <view class="order-card-items">
+          <view class="order-item-row" wx:for="{{item.booking_items}}" wx:for-item="bi" wx:key="index">
+            <text>{{bi.court_name}} {{bi.date}} {{bi.start_time}}-{{bi.end_time}}</text>
+            <text class="item-price">¥{{bi.price}}</text>
+          </view>
+        </view>
+        <view class="order-card-footer">
+          <text class="order-time">{{item.created_at}}</text>
+          <text class="order-total">合计: <text class="total-amount">¥{{item.pay_price}}</text></text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-tip" wx:if="{{orders.length === 0 && !loading}}">
+      <text>暂无订单</text>
+    </view>
+    <view class="loading-tip" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <view class="login-prompt" wx:if="{{!isLogin && currentTab === 'order'}}">
+    <text>请先登录查看订单</text>
+  </view>
+</view>

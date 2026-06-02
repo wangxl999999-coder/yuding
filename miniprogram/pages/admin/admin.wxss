@@ -1,0 +1,290 @@
+.page {
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.admin-tabs {
+  display: flex;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.admin-tab {
+  flex: 1;
+  text-align: center;
+  padding: 26rpx 0;
+  font-size: 30rpx;
+  color: #666;
+  position: relative;
+}
+
+.admin-tab-active {
+  color: #4A90D9;
+  font-weight: bold;
+}
+
+.admin-tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 6rpx;
+  background: #4A90D9;
+  border-radius: 3rpx;
+}
+
+.status-tabs {
+  white-space: nowrap;
+  background: #fff;
+  padding: 16rpx 20rpx;
+}
+
+.status-tab {
+  display: inline-block;
+  padding: 8rpx 24rpx;
+  margin-right: 12rpx;
+  border-radius: 20rpx;
+  font-size: 26rpx;
+  background: #f5f5f5;
+  color: #666;
+}
+
+.status-active {
+  background: #4A90D9;
+  color: #fff;
+}
+
+.order-list {
+  padding: 16rpx 20rpx;
+}
+
+.order-card {
+  margin-bottom: 16rpx;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.order-no-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.order-status {
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+.order-store-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 6rpx;
+}
+
+.order-user {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.order-items {
+  padding: 8rpx 0;
+  border-top: 1rpx solid #f0f0f0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.order-item-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  color: #666;
+  padding: 4rpx 0;
+}
+
+.item-price {
+  color: #e64340;
+}
+
+.order-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12rpx;
+}
+
+.order-total {
+  font-size: 28rpx;
+  color: #e64340;
+  font-weight: bold;
+}
+
+.order-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.action-btn-complete {
+  padding: 8rpx 24rpx;
+  background: #4caf50;
+  color: #fff;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.action-btn-refund {
+  padding: 8rpx 24rpx;
+  background: #e64340;
+  color: #fff;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.order-remark {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.order-time {
+  font-size: 22rpx;
+  color: #ccc;
+  margin-top: 4rpx;
+}
+
+.date-filter {
+  margin: 20rpx;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.filter-label {
+  width: 140rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.filter-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  padding: 10rpx 16rpx;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+}
+
+.filter-btn {
+  margin-top: 16rpx;
+  text-align: center;
+  height: 72rpx;
+  line-height: 72rpx;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+}
+
+.report-summary {
+  margin: 0 20rpx 16rpx;
+}
+
+.summary-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+}
+
+.summary-grid {
+  display: flex;
+  justify-content: space-around;
+}
+
+.summary-item {
+  text-align: center;
+}
+
+.summary-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #4A90D9;
+}
+
+.summary-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.report-daily, .report-court {
+  margin: 0 20rpx 16rpx;
+}
+
+.daily-header {
+  display: flex;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #eee;
+  font-weight: bold;
+  font-size: 26rpx;
+}
+
+.daily-row {
+  display: flex;
+  padding: 10rpx 0;
+  font-size: 24rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.daily-col {
+  flex: 1;
+  text-align: center;
+}
+
+.court-stat-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.court-stat-name {
+  width: 160rpx;
+  font-size: 26rpx;
+  color: #333;
+  flex-shrink: 0;
+}
+
+.court-stat-bar-wrap {
+  flex: 1;
+  height: 24rpx;
+  background: #f0f0f0;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.court-stat-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4A90D9, #357ABD);
+  border-radius: 12rpx;
+  min-width: 20rpx;
+}
+
+.court-stat-count {
+  width: 80rpx;
+  text-align: right;
+  font-size: 24rpx;
+  color: #4A90D9;
+  flex-shrink: 0;
+}
+
+.loading-tip {
+  text-align: center;
+  padding: 30rpx 0;
+  color: #999;
+  font-size: 24rpx;
+}

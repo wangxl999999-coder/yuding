@@ -1,0 +1,93 @@
+<view class="page" wx:if="{{store}}">
+  <view class="store-banner card">
+    <view class="store-header-info">
+      <view class="store-name">{{store.name}}</view>
+      <view class="store-desc" wx:if="{{store.description}}">{{store.description}}</view>
+      <view class="store-meta">
+        <text class="meta-item">📍 {{store.address}}</text>
+      </view>
+      <view class="store-meta">
+        <text class="meta-item">🕐 {{store.business_hours_start}} - {{store.business_hours_end}}</text>
+        <text class="meta-item">📞 {{store.phone}}</text>
+      </view>
+      <view class="store-actions">
+        <view class="action-btn" bindtap="onNavigateTap">
+          <text>📍 导航</text>
+        </view>
+        <view class="action-btn" bindtap="onCallTap">
+          <text>📞 电话</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="date-section card">
+    <view class="section-title">选择日期</view>
+    <scroll-view class="date-scroll" scroll-x enable-flex>
+      <view class="date-item {{currentDate === item.date ? 'date-active' : ''}}"
+        wx:for="{{dateList}}" wx:key="date" data-date="{{item.date}}" bindtap="onDateTap">
+        <view class="date-label">{{item.label}}</view>
+        <view class="date-week">{{item.isToday ? '今天' : item.weekDay}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="type-section card" wx:if="{{courtTypes.length > 1}}">
+    <scroll-view class="type-scroll" scroll-x enable-flex>
+      <view class="court-type-item {{courtType === item.key ? 'court-type-active' : ''}}"
+        wx:for="{{courtTypes}}" wx:key="key" data-type="{{item.key}}" bindtap="onCourtTypeTap">
+        {{item.name}}
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="slots-section">
+    <view class="slot-legend">
+      <view class="legend-item">
+        <view class="legend-box legend-available"></view>
+        <text>可预定</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-box legend-booked"></view>
+        <text>已预定</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-box legend-selected"></view>
+        <text>已选择</text>
+      </view>
+    </view>
+
+    <view class="court-group" wx:for="{{courts}}" wx:key="court_id">
+      <view class="court-name">{{item.court_name}} ({{item.court_type == 'basketball' ? '篮球' : item.court_type == 'football' ? '足球' : item.court_type == 'volleyball' ? '排球' : item.court_type == 'tennis' ? '网球' : item.court_type == 'tabletennis' ? '乒乓球' : item.court_type == 'badminton' ? '羽毛球' : item.court_type}})</view>
+      <view class="slots-grid">
+        <view class="slot-card {{slot.status === 0 ? 'slot-available' : slot.status === 1 ? 'slot-booked' : slot.status === -1 ? 'slot-disabled' : ''}} {{isSlotSelected(item.court_id, slot.start_time, slot.end_time) ? 'slot-selected' : ''}}"
+          wx:for="{{item.slots}}" wx:for-item="slot" wx:key="start_time"
+          data-court-id="{{item.court_id}}" data-slot-index="{{index}}"
+          bindtap="onSlotTap">
+          <view class="slot-time">{{slot.start_time}}-{{slot.end_time}}</view>
+          <view class="slot-price" wx:if="{{slot.price > 0}}">¥{{slot.price}}</view>
+          <view class="slot-status-text" wx:if="{{slot.status === 1}}">已预定</view>
+          <view class="slot-status-text" wx:if="{{slot.status === -1}}">未开放</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:if="{{courts.length === 0 && !loading}}">
+    <text>暂无场地信息</text>
+  </view>
+
+  <view class="loading-mask" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="selected-info">
+      <text class="selected-count">已选 {{selectedSlots.length}} 个时段</text>
+      <text class="total-price">合计: <text class="price-amount">¥{{totalPrice}}</text></text>
+    </view>
+    <view class="book-btn {{selectedSlots.length === 0 ? 'btn-disabled' : ''}}" bindtap="onBookNow">
+      立即预定
+    </view>
+  </view>
+</view>
