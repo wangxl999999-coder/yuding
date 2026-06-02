@@ -1,6 +1,6 @@
 App({
   globalData: {
-    baseUrl: 'https://yourdomain.com/api/index.php',
+    baseUrl: 'http://localhost/index.php',
     token: '',
     userInfo: null
   },
