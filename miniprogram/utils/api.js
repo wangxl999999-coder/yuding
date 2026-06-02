@@ -19,10 +19,16 @@ function request(url, method, data, needAuth) {
           if (res.data.code === 0) {
             resolve(res.data);
           } else if (res.data.code === 401) {
-            wx.showToast({ title: '请先登录', icon: 'none' });
-            setTimeout(function () {
-              wx.navigateTo({ url: '/pages/mine/mine?needLogin=1' });
-            }, 1500);
+            wx.showModal({
+              title: '提示',
+              content: '请先登录',
+              confirmText: '去登录',
+              success: function (r) {
+                if (r.confirm) {
+                  wx.switchTab({ url: '/pages/mine/mine' });
+                }
+              }
+            });
             reject(res.data);
           } else {
             wx.showToast({ title: res.data.msg || '请求失败', icon: 'none' });

@@ -1,6 +1,6 @@
 App({
   globalData: {
-    baseUrl: 'http://localhost/index.php',
+    baseUrl: 'http://localhost/api/index.php',
     token: '',
     userInfo: null
   },
@@ -26,7 +26,16 @@ App({
   },
   checkLogin: function () {
     if (!this.getToken()) {
-      wx.navigateTo({ url: '/pages/mine/mine?needLogin=1' });
+      wx.showModal({
+        title: '提示',
+        content: '请先登录后再进行预定',
+        confirmText: '去登录',
+        success: function (res) {
+          if (res.confirm) {
+            wx.switchTab({ url: '/pages/mine/mine' });
+          }
+        }
+      });
       return false;
     }
     return true;

@@ -26,15 +26,16 @@ Page({
   },
 
   onLoad: function (options) {
-    if (options.needLogin === '1') {
-      this.doLogin();
-    }
     if (options.tab) {
       this.setData({ currentTab: options.tab });
     }
   },
 
   onShow: function () {
+    if (app.globalData.mineTab) {
+      this.setData({ currentTab: app.globalData.mineTab });
+      app.globalData.mineTab = null;
+    }
     var token = app.getToken();
     var userInfo = app.getUserInfo();
     if (token && userInfo) {

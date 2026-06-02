@@ -92,7 +92,8 @@ Page({
           wx.showToast({ title: '支付成功', icon: 'success' });
           that.setData({ paying: false });
           setTimeout(function () {
-            wx.redirectTo({ url: '/pages/mine/mine?tab=order' });
+            app.globalData.mineTab = 'order';
+            wx.switchTab({ url: '/pages/mine/mine' });
           }, 1500);
         },
         fail: function (err) {
