@@ -41,11 +41,19 @@ class DB {
         return $stmt->fetchAll();
     }
 
+    private function escapeTableName($table) {
+        $parts = preg_split('/\s+/', trim($table), 2);
+        if (count($parts) === 2) {
+            return "`{$parts[0]}` {$parts[1]}";
+        }
+        return "`{$table}`";
+    }
+
     public function insert($table, $data) {
         $keys = array_keys($data);
         $fields = implode(',', $keys);
         $placeholders = implode(',', array_fill(0, count($keys), '?'));
-        $sql = "INSERT INTO `{$table}` ({$fields}) VALUES ({$placeholders})";
+        $sql = "INSERT INTO " . $this->escapeTableName($table) . " ({$fields}) VALUES ({$placeholders})";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute(array_values($data));
         return $this->pdo->lastInsertId();
@@ -58,21 +66,21 @@ class DB {
             $sets[] = "`{$key}` = ?";
             $values[] = $val;
         }
-        $sql = "UPDATE `{$table}` SET " . implode(',', $sets) . " WHERE {$where}";
+        $sql = "UPDATE " . $this->escapeTableName($table) . " SET " . implode(',', $sets) . " WHERE {$where}";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute(array_merge($values, $whereParams));
         return $stmt->rowCount();
     }
 
     public function delete($table, $where, $params = []) {
-        $sql = "DELETE FROM `{$table}` WHERE {$where}";
+        $sql = "DELETE FROM " . $this->escapeTableName($table) . " WHERE {$where}";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute($params);
         return $stmt->rowCount();
     }
 
     public function count($table, $where = '1=1', $params = []) {
-        $sql = "SELECT COUNT(*) as cnt FROM `{$table}` WHERE {$where}";
+        $sql = "SELECT COUNT(*) as cnt FROM " . $this->escapeTableName($table) . " WHERE {$where}";
         $row = $this->fetch($sql, $params);
         return (int)$row['cnt'];
     }
